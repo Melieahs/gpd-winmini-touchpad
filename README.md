@@ -5,6 +5,18 @@
 整理日期：2026-12-18  
 验证环境：SteamOS，InputPlumber `0.78.0`，gamescope `3.16.30.1+`，内核 `7.2.7-valve2-2-neptune-72-g31504582a073`。
 
+## 一键安装 / 更新
+
+SteamOS 上运行这一行命令即可（会自动下载仓库到 `/home/deck/gpd-winmini-touchpad`、备份现有文件、安装配置与助手，并运行验证）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Melieahs/gpd-winmini-touchpad/main/install.sh | sudo bash
+```
+
+- 重新运行同一行命令即可更新或恢复本方案（SteamOS 更新后也用它）。
+- 若仓库已克隆到本地，也可以直接运行：`sudo ./install.sh`。
+- 本地运行时可覆盖变量，如 `sudo GPD_TOUCHPAD_DIR=/path/to/dir ./install.sh`、`sudo GPD_TOUCHPAD_REF=v1.0 ./install.sh`。
+
 ## 最终方案概述
 
 这个方案**不让 InputPlumber 接管触控板**，触控板始终由内核 `hid-multitouch` 作为独立设备管理：
@@ -36,6 +48,7 @@
 ```text
 gpd-winmini-touchpad/
 ├── README.md
+├── install.sh                              # 一行命令安装/更新入口（下载仓库并调用 apply.sh）
 ├── config/
 │   ├── 50-gpd_winmini.yaml                 # 当前使用的 InputPlumber 配置（不含触控板）
 │   └── 50-gpd_winmini.yaml.official-original  # 官方原始备份（含触控板 source/target，仅参考/回滚）
