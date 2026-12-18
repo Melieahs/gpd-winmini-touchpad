@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ShadowBlip/InputPlumber/main/rootfs/usr/share/inputplumber/schema/composite_device_v1.json
+# Schema version number
+version: 1
+
+# The type of configuration schema
+kind: CompositeDevice
+
+# Name of the composite device mapping
+name: GPD WinMini
+
+# Only allow a single source device per composite device of this type.
+single_source: false
+
+# Only use this profile if *any* of the given matches matches.
+matches:
+  - dmi_data:
+      product_name: G1617-01
+      sys_vendor: GPD
+
+# Source devices
+source_devices:
+  - group: gamepad
+    evdev:
+      name: "Microsoft X-Box 360 pad"
+      phys_path: "{usb-0000:63:00.3-5/input0,usb-0000:c3:00.3-5/input0}"
+      handler: event*
+
+  - group: keyboard
+    hidraw:
+      vendor_id: 0x2f24
+      product_id: 0x0135
+      interface_num: 1
+
+  - group: keyboard
+    blocked: true
+    evdev:
+      name: "  Mouse for Windows"
+      phys_path: usb-0000:63:00.3-3/input1
+      handler: event*
+
+  - group: imu
+    iio:
+      name: "{i2c-BMI0160:00,bmi260}"
+      mount_matrix:
+        x: [1, 0, 0]
+        y: [0, 0, -1]
+        z: [0, 1, 0]
+
+# Optional configuration
+options:
+  auto_manage: true
+
+# Target input devices
+target_devices:
+  - xbox-elite
+  - mouse
+  - keyboard
+
+# Event mapping
+capability_map_id: gpd3

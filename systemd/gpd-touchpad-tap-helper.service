@@ -1,0 +1,12 @@
+[Unit]
+Description=GPD Win Mini standalone touchpad tap helper (gamescope only)
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /etc/gpd-touchpad-tap-helper.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
